@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #192F38;
+  --color-ivory: #F8F7F3;
+  --color-slate: #687C80;      /* lines, numerals, large text */
+  --color-slate-deep: #4F6266; /* small text: AA on ivory */
+  --color-sage: #E6E8E3;
+  --color-line: #E0E3DE;
+  --color-stone: #C9CEC8;
+  --color-charcoal: #252525;
+  --color-body: #3D4446;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-ivory); color: var(--color-charcoal); font-family: var(--font-sans); }
+html[lang="ar"] body { font-family: var(--font-arabic); }
+
+/* Display type: serif in English, Plex Arabic semibold in Arabic */
+.display { font-family: var(--font-serif); font-weight: 400; line-height: 1.05; letter-spacing: -0.01em; }
+html[lang="ar"] .display { font-family: var(--font-arabic); font-weight: 600; line-height: 1.45; letter-spacing: 0; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-slate-deep); }
+html[lang="ar"] .eyebrow { letter-spacing: 0; font-size: 13px; }
+html[lang="ar"] .em-italic { font-style: normal; }
+
+:focus-visible { outline: 2px solid var(--color-navy); outline-offset: 3px; }
+.on-dark :focus-visible { outline-color: var(--color-sage); }
+
+/* Article body */
+.prose-a { font-size: 18px; line-height: 1.8; color: #2c3234; }
+.prose-a p { margin: 0 0 1.2em; }
+.prose-a h2 { font-family: var(--font-serif); font-size: 32px; line-height: 1.2; color: var(--color-navy); margin: 1.8em 0 0.6em; scroll-margin-top: 24px; }
+html[lang="ar"] .prose-a h2 { font-family: var(--font-arabic); font-weight: 600; font-size: 26px; line-height: 1.5; }
+.prose-a h3 { font-size: 20px; font-weight: 700; color: var(--color-navy); margin: 1.5em 0 0.5em; }
+.prose-a ul, .prose-a ol { margin: 0 0 1.2em; padding-inline-start: 1.4em; }
+.prose-a ul { list-style: disc; } .prose-a ol { list-style: decimal; }
+.prose-a li { margin: 0.3em 0; }
+.prose-a blockquote { border-inline-start: 3px solid var(--color-navy); padding-inline-start: 1em; margin: 1.5em 0; color: var(--color-body); font-style: italic; }
+.prose-a a { color: var(--color-navy); text-decoration: underline; text-underline-offset: 4px; }
+.prose-a img { max-width: 100%; height: auto; margin: 1.5em 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
