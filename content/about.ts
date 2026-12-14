@@ -113,6 +113,7 @@ export const credentials: Credential[] = [
     issuer: 'Accent Technical Services (ATS)',
     basedOn: ['ISO 56001:2024', 'ISO 9004:2018'],
     issued: { en: 'December 2025', ar: 'ديسمبر ٢٠٢٥' },
+    logo: '/logos/ats.png', // low-resolution source: replace with an official high-resolution file when available
     mark: 'ATS',
   },
   {
