@@ -19,7 +19,7 @@ export const profile = {
     { en: 'Creating impact.', ar: 'نصنع الأثر.' },
   ] as T[],
   // Put the portrait in /public/images and set e.g. '/images/portrait.jpg'. Empty = placeholder.
-  portrait: '',
+  portrait: '/images/ahad-alnemari.jpg',
   about: [
     {
       en: 'I’m Ahad Alnemari, a multidisciplinary professional with a background in medicine, management consulting, innovation and entrepreneurship.',

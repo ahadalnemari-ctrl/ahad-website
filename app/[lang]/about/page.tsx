@@ -73,7 +73,7 @@ export default async function About({ params }: { params: Promise<{ lang: Lang }
           <div className="w-full max-w-[420px] flex-[1_1_300px]">
             {profile.portrait ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={profile.portrait} alt={L(copy.portrait)} width={840} height={1050} className="aspect-[4/5] h-auto w-full object-cover" />
+              <img src={profile.portrait} alt={L(copy.portrait)} width={1254} height={1254} decoding="async" className="h-auto w-full" />
             ) : (
               <PicturePlaceholder label={L(copy.portrait)} className="aspect-[4/5] w-full" />
             )}
