@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { AreaIcon, ExperienceGlyph } from '@/components/AboutArt';
+import { ExperienceGlyph, GroupIcon } from '@/components/AboutArt';
 import { PicturePlaceholder } from '@/components/bits';
 import WorldMap from '@/components/WorldMap';
 import { aboutHero, aboutIntro, areasOfWork, countries, credentials, experiences, globalIntro, programs } from '@/content/about';
@@ -12,7 +12,6 @@ const copy = {
   programs: { en: 'Fellowships & Selected Programs', ar: 'الزمالات والبرامج النوعية' },
   global: { en: 'Global Engagement', ar: 'المشاركات الدولية' },
   areas: { en: 'Areas of Work', ar: 'مجالات العمل' },
-  primary: { en: 'Primary area', ar: 'المجال الأساسي' },
   issuer: { en: 'Issuing organization', ar: 'جهة الإصدار' },
   basedOn: { en: 'Based on', ar: 'مبني على' },
   issued: { en: 'Issued', ar: 'تاريخ الإصدار' },
@@ -206,17 +205,19 @@ export default async function About({ params }: { params: Promise<{ lang: Lang }
       <section className="px-6 py-20 md:px-8 md:py-24">
         <div className="mx-auto max-w-[1280px]">
           <Head>{L(copy.areas)}</Head>
-          <ul className="mt-10 grid grid-cols-2 border-s border-t border-line md:grid-cols-3">
-            {areasOfWork.map((a, i) => (
-              <li key={a.en} className={`flex flex-col justify-between gap-6 border-b border-e border-line p-6 ${i === 0 ? 'col-span-2 bg-navy text-ivory md:col-span-1 md:row-span-2 md:p-8' : 'text-navy max-md:last:col-span-2'}`}>
-                <AreaIcon i={i} className={i === 0 ? 'h-12 w-12 text-ivory' : 'h-7 w-7 text-slate'} />
-                <div>
-                  {i === 0 && <p className="eyebrow !text-[#C9D3D4]">{L(copy.primary)}</p>}
-                  <p className={i === 0 ? 'display mt-2 text-[32px] md:text-[40px]' : 'text-[16px] font-semibold leading-snug'} style={i === 0 ? { lineHeight: 1.15 } : undefined}>{L(a)}</p>
-                </div>
-              </li>
+          <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-10">
+            {areasOfWork.map((g) => (
+              <div key={g.id} className="border-t-2 border-navy pt-7">
+                <GroupIcon id={g.id} className="h-11 w-11 text-navy" />
+                <h3 className="display mt-6 text-[28px] text-navy md:text-[32px]" style={{ lineHeight: 1.2 }}>{L(g.title)}</h3>
+                <ul className="mt-5">
+                  {g.items.map((it) => (
+                    <li key={it.en} className="border-b border-line py-3 text-[16px] font-medium text-charcoal last:border-b-0">{L(it)}</li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
     </>

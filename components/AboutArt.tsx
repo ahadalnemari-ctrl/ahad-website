@@ -57,29 +57,38 @@ export function ExperienceGlyph({ id, className = '' }: { id: Experience['id']; 
   );
 }
 
-// Minimal 24px line icons for the Areas of Work grid, in the same order as `areasOfWork`.
-export function AreaIcon({ i, className = '' }: { i: number; className?: string }) {
-  const icons = [
-    // AI in Healthcare: a medical cross inside a circuit
-    <><rect x="4" y="4" width="16" height="16" rx="1" {...S} /><path d="M12 8v8M8 12h8" {...S} /><path d="M2 8h2M2 16h2M20 8h2M20 16h2M8 2v2M16 2v2M8 20v2M16 20v2" {...S} /></>,
-    // Innovation: a bulb
-    <><path d="M9 17h6M10 20h4" {...S} /><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" {...S} /></>,
-    // Change: two turning arrows
-    <><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8" {...S} /><path d="M20 4v4h-4" {...S} /><path d="M20 12a8 8 0 0 1-13.7 5.6L4 16" {...S} /><path d="M4 20v-4h4" {...S} /></>,
-    // Behavioral science: a decision point
-    <><circle cx="6" cy="12" r="2" {...S} /><path d="M8 12h4l4-5h4M12 12l4 5h4" {...S} /></>,
-    // Initiative design & execution: a flag
-    <><path d="M5 21V4" {...S} /><path d="M5 4h12l-2 4 2 4H5" {...S} /></>,
-    // Impact measurement: a target
-    <><circle cx="12" cy="12" r="9" {...S} /><circle cx="12" cy="12" r="5" {...S} /><circle cx="12" cy="12" r="1.5" fill="currentColor" /></>,
-    // Public speaking: a microphone
-    <><rect x="9" y="3" width="6" height="11" rx="3" {...S} /><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" {...S} /></>,
-    // International representation: meridians
-    <><circle cx="12" cy="12" r="9" {...S} /><ellipse cx="12" cy="12" rx="4" ry="9" {...S} /><path d="M3 12h18" {...S} /></>,
-  ];
+// One refined line icon per Areas of Work group.
+export function GroupIcon({ id, className = '' }: { id: 'innovation' | 'people' | 'communication'; className?: string }) {
+  const icons = {
+    // A spark of an idea inside a precise frame
+    innovation: (
+      <>
+        <rect x="6" y="6" width="36" height="36" {...S} />
+        <path d="M24 13v6M24 29v6M13 24h6M29 24h6M16.5 16.5l4 4M27.5 27.5l4 4M31.5 16.5l-4 4M20.5 27.5l-4 4" {...S} />
+        <circle cx="24" cy="24" r="2.5" fill="currentColor" />
+      </>
+    ),
+    // Two people, one moving forward
+    people: (
+      <>
+        <circle cx="16" cy="15" r="5" {...S} />
+        <path d="M7 38v-6a9 9 0 0 1 18 0v6" {...S} />
+        <circle cx="32" cy="15" r="5" {...S} />
+        <path d="M29 26.5a9 9 0 0 1 12 8.5v3" {...S} />
+        <path d="M36 6l5 4-5 4" {...S} />
+      </>
+    ),
+    // A voice reaching outward
+    communication: (
+      <>
+        <path d="M8 18h8l12-8v28l-12-8H8z" {...S} />
+        <path d="M34 18a8 8 0 0 1 0 12M38 13a15 15 0 0 1 0 22" {...S} />
+      </>
+    ),
+  };
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
-      {icons[i]}
+    <svg viewBox="0 0 48 48" aria-hidden="true" className={className}>
+      {icons[id]}
     </svg>
   );
 }

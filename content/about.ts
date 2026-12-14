@@ -152,13 +152,32 @@ export const countries: { code: string; iso: string; name: T; lat: number; lon: 
   { code: 'cn', iso: '156', name: { en: 'China', ar: 'الصين' }, lat: 39.9, lon: 116.4, programs: ['World Youth Development Forum'] },
 ];
 
-export const areasOfWork: T[] = [
-  { en: 'AI in Healthcare', ar: 'الذكاء الاصطناعي في الرعاية الصحية' },
-  { en: 'Innovation Management', ar: 'إدارة الابتكار' },
-  { en: 'Change Management', ar: 'إدارة التغيير' },
-  { en: 'Behavioral Science', ar: 'العلوم السلوكية' },
-  { en: 'Initiative Design & Execution', ar: 'تصميم المبادرات وتنفيذها' },
-  { en: 'Impact Measurement', ar: 'قياس الأثر' },
-  { en: 'Public Speaking', ar: 'التحدث أمام الجمهور' },
-  { en: 'International Representation', ar: 'التمثيل الدولي' },
+export const areasOfWork: { id: 'innovation' | 'people' | 'communication'; title: T; items: T[] }[] = [
+  {
+    id: 'innovation',
+    title: { en: 'Innovation & Technology', ar: 'الابتكار والتقنية' },
+    items: [
+      { en: 'Innovation Management', ar: 'إدارة الابتكار' },
+      { en: 'AI in Healthcare', ar: 'الذكاء الاصطناعي في الرعاية الصحية' },
+      { en: 'Initiative Design & Execution', ar: 'تصميم المبادرات وتنفيذها' },
+    ],
+  },
+  {
+    id: 'people',
+    title: { en: 'People & Change', ar: 'الإنسان والتغيير' },
+    items: [
+      { en: 'Change Management', ar: 'إدارة التغيير' },
+      { en: 'Behavioral Science', ar: 'العلوم السلوكية' },
+      { en: 'Impact Measurement', ar: 'قياس الأثر' },
+    ],
+  },
+  {
+    id: 'communication',
+    title: { en: 'Communication & Influence', ar: 'الاتصال والتأثير' },
+    items: [
+      { en: 'Strategic Communication', ar: 'الاتصال الاستراتيجي' },
+      { en: 'Public Speaking', ar: 'التحدث أمام الجمهور' },
+      { en: 'International Representation', ar: 'التمثيل الدولي' },
+    ],
+  },
 ];
