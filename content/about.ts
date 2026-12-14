@@ -128,7 +128,7 @@ export const credentials: Credential[] = [
 
 // Original programme names are kept as they are; the Arabic line is a description for Arabic readers.
 export const programs: { name: string; ar: string; mark: string; logo?: string }[] = [
-  { name: 'Qimam Fellowship', ar: 'زمالة قمم', mark: 'Qimam' },
+  { name: 'Qimam Fellowship', ar: 'زمالة قمم', mark: 'Qimam', logo: '/logos/qimam.png' },
   { name: 'Young Leaders Program, Salam for Cultural Communication', ar: 'برنامج القادة الشباب، سلام للتواصل الحضاري', mark: 'Salam' },
   { name: 'Saudi Young Leaders Exchange Program (SYLEP)', ar: 'برنامج تبادل القادة الشباب السعوديين', mark: 'SYLEP' },
   { name: 'Mawhiba Alumna', ar: 'خرّيجة موهبة', mark: 'Mawhiba' },

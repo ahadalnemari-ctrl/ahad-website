@@ -35,10 +35,10 @@ function Head({ children }: { children: React.ReactNode }) {
 }
 
 // Wordmark tile used until a verified logo file is added.
-function Mark({ text, logo, alt }: { text: string; logo?: string; alt: string }) {
+function Mark({ text, logo, alt, big }: { text: string; logo?: string; alt: string; big?: boolean }) {
   if (logo) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={logo} alt={alt} loading="lazy" className="h-14 w-auto max-w-[150px] object-contain" />;
+    return <img src={logo} alt={alt} loading="lazy" className={big ? 'h-[72px] w-auto max-w-[190px] object-contain' : 'h-14 w-auto max-w-[150px] object-contain'} />;
   }
   return (
     <span aria-hidden="true" className="inline-flex h-12 min-w-[72px] items-center justify-center border border-stone px-3 font-sans text-[14px] font-bold tracking-[0.06em] text-slate-deep">
@@ -161,7 +161,7 @@ export default async function About({ params }: { params: Promise<{ lang: Lang }
           <ul className="mt-10 grid grid-cols-2 border-s border-t border-line md:grid-cols-3">
             {programs.map((p) => (
               <li key={p.name} className="flex flex-col items-start gap-4 border-b border-e border-line p-6 md:p-8">
-                <Mark text={p.mark} logo={p.logo} alt={p.name} />
+                <Mark text={p.mark} logo={p.logo} alt={p.name} big />
                 <span>
                   <span className="block text-[15px] font-semibold leading-snug text-navy" lang="en" dir="ltr" style={{ textAlign: lang === 'ar' ? 'right' : 'left' }}>{p.name}</span>
                   {lang === 'ar' && <span className="mt-1 block text-[13px] leading-snug text-slate-deep">{p.ar}</span>}
