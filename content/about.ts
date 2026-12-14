@@ -69,7 +69,7 @@ export const experiences: Experience[] = [
       ar: 'تأسيس المبادرات وبناء المجتمعات وتصميم البرامج التي تستجيب لاحتياجات حقيقية.',
     },
     orgs: [
-      { name: { en: 'HealthPath', ar: 'هيلث باث' } },
+      { name: { en: 'HealthPath', ar: 'هيلث باث' }, logo: '/logos/healthpath.png' },
       { name: { en: 'Saudi Youth Opportunities (SYO)', ar: 'فرص الشباب السعودي (SYO)' } },
     ],
   },
