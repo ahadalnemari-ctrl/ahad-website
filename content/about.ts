@@ -120,6 +120,7 @@ export const credentials: Credential[] = [
     full: { en: 'Governance, Risk & Compliance Officer (GRCO)', ar: 'مسؤول الحوكمة والمخاطر والامتثال (GRCO)' },
     issuer: 'The Association of Governance, Risk & Compliance (AGRC)',
     issued: { en: 'June 2026', ar: 'يونيو ٢٠٢٦' },
+    logo: '/logos/agrc.png',
     mark: 'AGRC',
   },
 ];
