@@ -30,7 +30,7 @@ export type Experience = {
   area: T;
   title: T;
   text: T;
-  orgs?: { name: T; logo?: string; dark?: boolean }[]; // dark: logo is white, shown on navy
+  orgs?: { name: T; logo?: string }[];
 };
 
 export const experiences: Experience[] = [

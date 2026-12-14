@@ -109,9 +109,9 @@ export default async function About({ params }: { params: Promise<{ lang: Lang }
                     <ul className="mt-3 flex flex-wrap items-center gap-1.5 lg:justify-center">
                       {e.orgs.map((o) =>
                         o.logo ? (
-                          <li key={o.name.en} className={o.dark ? 'bg-navy px-3 py-2.5' : 'bg-white px-3 py-2'}>
+                          <li key={o.name.en} className="px-1 py-1">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={o.logo} alt={L(o.name)} loading="lazy" className={o.dark ? 'h-14 w-auto' : 'h-10 w-auto'} />
+                            <img src={o.logo} alt={L(o.name)} loading="lazy" className="h-12 w-auto" />
                           </li>
                         ) : (
                           <li key={o.name.en} className="border border-stone bg-ivory px-2.5 py-1 text-[12px] font-semibold text-navy">{L(o.name)}</li>
