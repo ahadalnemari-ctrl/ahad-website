@@ -38,7 +38,7 @@ function Head({ children }: { children: React.ReactNode }) {
 function Mark({ text, logo, alt }: { text: string; logo?: string; alt: string }) {
   if (logo) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={logo} alt={alt} loading="lazy" className="h-12 w-auto max-w-[140px] object-contain" />;
+    return <img src={logo} alt={alt} loading="lazy" className="h-14 w-auto max-w-[140px] object-contain" />;
   }
   return (
     <span aria-hidden="true" className="inline-flex h-12 min-w-[72px] items-center justify-center border border-stone px-3 font-sans text-[14px] font-bold tracking-[0.06em] text-slate-deep">

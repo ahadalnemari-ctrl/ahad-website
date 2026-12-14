@@ -104,6 +104,7 @@ export const credentials: Credential[] = [
     title: { en: 'Prosci Certified Change Practitioner', ar: 'ممارس معتمد في إدارة التغيير' },
     full: { en: 'Prosci Certified Change Practitioner', ar: 'ممارس معتمد في إدارة التغيير (Prosci Certified Change Practitioner)' },
     issuer: 'Prosci',
+    logo: '/logos/prosci.png',
     mark: 'Prosci',
   },
   {
