@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { AreaIcon, ExperienceGlyph } from '@/components/AboutArt';
 import { PicturePlaceholder } from '@/components/bits';
+import WorldMap from '@/components/WorldMap';
 import { aboutHero, aboutIntro, areasOfWork, countries, credentials, experiences, globalIntro, programs } from '@/content/about';
 import { profile } from '@/content/profile';
 import { ui, type Lang } from '@/lib/i18n';
@@ -16,8 +17,8 @@ const copy = {
   basedOn: { en: 'Based on', ar: 'مبني على' },
   issued: { en: 'Issued', ar: 'تاريخ الإصدار' },
   details: { en: 'Details', ar: 'التفاصيل' },
-  count: { en: '7 international engagements · 6 countries', ar: '٧ مشاركات دولية · ٦ دول' },
-  riyadh: { en: 'Saudi Arabia', ar: 'السعودية' },
+  count: { en: '8 international engagements · 6 countries', ar: '٨ مشاركات دولية · ٦ دول' },
+  mapLabel: { en: 'World map of international engagements in the United States, Morocco, Switzerland, the United Arab Emirates, Oman and China', ar: 'خريطة العالم للمشاركات الدولية في الولايات المتحدة والمغرب وسويسرا والإمارات وعُمان والصين' },
   portrait: { en: 'Portrait of Ahad Alnemari', ar: 'صورة عهد النمري' },
 };
 
@@ -47,15 +48,10 @@ function Mark({ text, logo, alt, big }: { text: string; logo?: string; alt: stri
   );
 }
 
-const C0 = -100, C1 = 125; // longitude range of the geography line
-// Gulf countries sit close together: drop them under the line and spread them apart.
-const NUDGE: Record<string, number> = { ae: -14, om: 14 };
-const xOf = (lon: number) => ((lon - C0) / (C1 - C0)) * 100;
 
 export default async function About({ params }: { params: Promise<{ lang: Lang }> }) {
   const { lang } = await params;
   const L = (o: { en: string; ar: string }) => o[lang];
-  const riyadhX = xOf(46.7);
 
   return (
     <>
@@ -183,26 +179,8 @@ export default async function About({ params }: { params: Promise<{ lang: Lang }
             <p className="text-[13px] font-semibold text-[#C9D3D4]">{L(copy.count)}</p>
           </div>
 
-          {/* Geographic line: west to east, with Riyadh as the point of departure */}
-          <div dir="ltr" aria-hidden="true" className="relative mt-14 hidden h-[150px] md:block">
-            <svg viewBox="0 0 1000 150" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" fill="none">
-              <line x1="0" y1="120" x2="1000" y2="120" stroke="#4F6266" strokeDasharray="2 6" />
-              {countries.map((c) => {
-                const x1 = riyadhX * 10, x2 = xOf(c.lon) * 10;
-                const h = Math.min(100, 30 + Math.abs(x2 - x1) * 0.18);
-                return <path key={c.code} d={`M${x1} 120 Q${(x1 + x2) / 2} ${120 - h * 2} ${x2} 120`} stroke="#9AB0B4" strokeWidth="1" vectorEffect="non-scaling-stroke" />;
-              })}
-            </svg>
-            <span className="absolute top-[88px] flex -translate-x-1/2 flex-col items-center" style={{ left: `${riyadhX}%` }}>
-              <span className="whitespace-nowrap text-[11px] font-semibold text-[#C9D3D4]">{L(copy.riyadh)}</span>
-              <span className="mt-1.5 block h-4 w-4 rounded-full bg-ivory" />
-            </span>
-            {countries.map((c) => (
-              <span key={c.code} className="absolute -translate-x-1/2" style={{ left: `${xOf(c.lon)}%`, top: NUDGE[c.code] ? 128 : 111, marginLeft: NUDGE[c.code] ?? 0 }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/flags/${c.code}.svg`} alt="" width={24} height={18} className="block h-[18px] w-6 border border-[#4F6266] object-cover" />
-              </span>
-            ))}
+          <div className="mt-12">
+            <WorldMap lang={lang} label={L(copy.mapLabel)} points={countries.map(({ code, iso, lat, lon, dx, dy }) => ({ code, iso, lat, lon, dx, dy }))} />
           </div>
 
           <ul className="mt-12 grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-3">

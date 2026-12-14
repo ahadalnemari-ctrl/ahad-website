@@ -141,14 +141,15 @@ export const globalIntro: T = {
   ar: 'أؤمن بأن اتساع التجربة يثري طريقة التفكير. أتاحت لي مشاركاتي الدولية فرصة للتعرف على ثقافات مختلفة، وتبادل المعرفة، والانخراط في حوارات حول الابتكار والقيادة والتحديات المشتركة.',
 };
 
-// lon = approximate longitude of the host city, used only to place the country on the line.
-export const countries: { code: string; name: T; lon: number; programs: string[] }[] = [
-  { code: 'us', name: { en: 'United States', ar: 'الولايات المتحدة الأمريكية' }, lon: -77, programs: ['Saudi Young Leaders Exchange Program (SYLEP)'] },
-  { code: 'ma', name: { en: 'Morocco', ar: 'المغرب' }, lon: -6.8, programs: ['Islamic Cooperation Youth Forum', 'Leadership Training for Peace and Security (ICESCO)'] },
-  { code: 'ch', name: { en: 'Switzerland', ar: 'سويسرا' }, lon: 6.1, programs: ['AFS Youth Assembly 2026, Geneva'] },
-  { code: 'ae', name: { en: 'United Arab Emirates', ar: 'الإمارات العربية المتحدة' }, lon: 54.4, programs: ['WE Empower Summit'] },
-  { code: 'om', name: { en: 'Oman', ar: 'سلطنة عُمان' }, lon: 58.4, programs: ['Gulf Science Forum'] },
-  { code: 'cn', name: { en: 'China', ar: 'الصين' }, lon: 116.4, programs: ['World Youth Development Forum'] },
+// iso = ISO 3166 numeric code (colours the country on the map); lat/lon place the marker;
+// dx/dy nudge a flag away from close neighbours.
+export const countries: { code: string; iso: string; name: T; lat: number; lon: number; dx?: number; dy?: number; programs: string[] }[] = [
+  { code: 'us', iso: '840', name: { en: 'United States', ar: 'الولايات المتحدة الأمريكية' }, lat: 39, lon: -98, programs: ['Saudi Young Leaders Exchange Program (SYLEP)', 'ISEF 2016'] },
+  { code: 'ma', iso: '504', name: { en: 'Morocco', ar: 'المغرب' }, lat: 34.0, lon: -6.8, programs: ['Islamic Cooperation Youth Forum', 'Leadership Training for Peace and Security (ICESCO)'] },
+  { code: 'ch', iso: '756', name: { en: 'Switzerland', ar: 'سويسرا' }, lat: 46.2, lon: 6.1, programs: ['AFS Youth Assembly 2026, Geneva'] },
+  { code: 'ae', iso: '784', name: { en: 'United Arab Emirates', ar: 'الإمارات العربية المتحدة' }, lat: 24.45, lon: 54.4, dx: -6, dy: -14, programs: ['WE Empower Summit'] },
+  { code: 'om', iso: '512', name: { en: 'Oman', ar: 'سلطنة عُمان' }, lat: 23.6, lon: 58.4, dx: 34, dy: 26, programs: ['Gulf Science Forum'] },
+  { code: 'cn', iso: '156', name: { en: 'China', ar: 'الصين' }, lat: 39.9, lon: 116.4, programs: ['World Youth Development Forum'] },
 ];
 
 export const areasOfWork: T[] = [
