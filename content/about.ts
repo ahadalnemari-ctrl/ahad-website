@@ -48,7 +48,7 @@ export const experiences: Experience[] = [
     area: { en: 'Healthcare Policy', ar: 'السياسات الصحية' },
     title: { en: 'A Broader Systems Perspective', ar: 'نظرة أوسع للمنظومة' },
     text: { en: 'Exploring healthcare policy, health insurance, and value-based healthcare.', ar: 'التعرف على السياسات الصحية والتأمين الصحي والرعاية الصحية القائمة على القيمة.' },
-    orgs: [{ name: { en: 'Council of Health Insurance (CHI)', ar: 'مجلس الضمان الصحي' } }],
+    orgs: [{ name: { en: 'Council of Health Insurance (CHI)', ar: 'مجلس الضمان الصحي' }, logo: '/logos/chi.png' }],
   },
   {
     id: 'consulting',
@@ -58,7 +58,7 @@ export const experiences: Experience[] = [
       en: 'Addressing organizational challenges through change management, organizational culture, and initiative design and implementation.',
       ar: 'العمل على تحديات المؤسسات، وإدارة التغيير والثقافة المؤسسية وتصميم المبادرات وتنفيذها.',
     },
-    orgs: [{ name: { en: 'North Highland', ar: 'North Highland' } }],
+    orgs: [{ name: { en: 'North Highland', ar: 'North Highland' }, logo: '/logos/north-highland.png' }],
   },
   {
     id: 'initiatives',
