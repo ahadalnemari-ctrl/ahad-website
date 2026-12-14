@@ -133,7 +133,7 @@ export const programs: { name: string; ar: string; mark: string; logo?: string }
   { name: 'Saudi Young Leaders Exchange Program (SYLEP)', ar: 'برنامج تبادل القادة الشباب السعوديين', mark: 'SYLEP' },
   { name: 'Mawhiba Alumna', ar: 'خرّيجة موهبة', mark: 'Mawhiba', logo: '/logos/mawhiba.png' },
   { name: 'ISEF 2016', ar: 'معرض آيسف الدولي للعلوم والهندسة 2016', mark: 'ISEF', logo: '/logos/isef.jpg' },
-  { name: 'Women Innovator Fellowship Program', ar: 'برنامج زمالة المرأة المبتكرة', mark: 'WIFP' },
+  { name: 'Women Innovator Fellowship Program', ar: 'برنامج زمالة المرأة المبتكرة', mark: 'WIFP', logo: '/logos/atlantic-council.png' },
 ];
 
 export const globalIntro: T = {
