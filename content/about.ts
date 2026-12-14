@@ -30,7 +30,7 @@ export type Experience = {
   area: T;
   title: T;
   text: T;
-  orgs?: { name: T; logo?: string }[];
+  orgs?: { name: T; logo?: string; dark?: boolean }[]; // dark: logo is white, shown on navy
 };
 
 export const experiences: Experience[] = [
@@ -70,7 +70,7 @@ export const experiences: Experience[] = [
     },
     orgs: [
       { name: { en: 'HealthPath', ar: 'هيلث باث' }, logo: '/logos/healthpath.png' },
-      { name: { en: 'Saudi Youth Opportunities (SYO)', ar: 'فرص الشباب السعودي (SYO)' } },
+      { name: { en: 'Saudi Youth Opportunities (SYO)', ar: 'فرص الشباب السعودي (SYO)' }, logo: '/logos/syo.svg' },
     ],
   },
   {
