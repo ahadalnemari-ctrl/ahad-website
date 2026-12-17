@@ -12,6 +12,8 @@ export type Project = {
   pillars: PillarId[];
   status?: 'ongoing' | 'completed' | 'planned';
   featured?: boolean;
+  short?: T; // one-line description for the homepage card
+  visual?: string; // approved project visual (logo) for the homepage card
   hidden?: boolean; // true = kept here but not shown on the site
   image?: string;
   program?: { name: T; description: T };
@@ -40,6 +42,8 @@ export const projects: Project[] = [
     },
     pillars: ['ai', 'innovation', 'change', 'initiatives', 'impact'],
     featured: true,
+    short: { en: 'Professional development and innovation in healthcare.', ar: 'التطوير المهني والابتكار في القطاع الصحي.' },
+    visual: '/logos/healthpath.png',
     program: {
       name: { en: 'AI for Healthcare Leaders', ar: 'الذكاء الاصطناعي لقادة الرعاية الصحية' },
       description: {
@@ -61,23 +65,43 @@ export const projects: Project[] = [
     },
     pillars: ['initiatives', 'innovation', 'impact', 'speaking', 'international'],
     featured: true,
+    short: { en: 'Youth empowerment and access to meaningful opportunities.', ar: 'تمكين الشباب وإتاحة الفرص النوعية.' },
+    visual: '/logos/syo.svg',
     sections: {
       role: { en: 'Founder.', ar: 'المؤسِّسة.' },
     },
   },
   {
-    slug: 'organizational-culture-change',
-    hidden: true,
-    name: { en: 'Organizational Culture & Change Management', ar: 'الثقافة المؤسسية وإدارة التغيير' },
-    kind: { en: 'Consulting experience', ar: 'خبرة استشارية' },
+    slug: 'management-consulting',
+    name: { en: 'Management Consulting', ar: 'الاستشارات الإدارية' },
+    kind: { en: 'Professional experience', ar: 'خبرة مهنية' },
     summary: {
-      en: 'Selected consulting experience involving organizational culture, stakeholder engagement, communication, change initiatives and employee engagement. Client names are not disclosed.',
-      ar: 'خبرة استشارية مختارة في الثقافة المؤسسية وإشراك أصحاب المصلحة والتواصل ومبادرات التغيير وارتباط الموظفين، دون الإفصاح عن أسماء العملاء.',
+      en: 'Consulting work on organizational change, culture and innovation, including stakeholder engagement, change communication and employee engagement. Client names are not disclosed.',
+      ar: 'أعمال استشارية في التغيير والثقافة المؤسسية والابتكار، تشمل إشراك أصحاب المصلحة والتواصل في التغيير وارتباط الموظفين، دون الإفصاح عن أسماء العملاء.',
     },
-    pillars: ['change', 'initiatives'],
+    short: { en: 'Organizational change, culture, and innovation.', ar: 'التغيير والثقافة المؤسسية والابتكار.' },
+    pillars: ['change', 'innovation', 'initiatives'],
+  },
+  {
+    slug: 'professional-engagement',
+    name: { en: 'Professional Engagement', ar: 'المشاركات المهنية' },
+    kind: { en: 'Mentoring, speaking & international engagement', ar: 'الإرشاد والإلقاء والمشاركات الدولية' },
+    summary: {
+      en: 'Mentoring and facilitating innovation teams and programs, hosting and speaking at events, and taking part in international conferences and exchange programs.',
+      ar: 'إرشاد فرق الابتكار وتيسير برامجه، وتقديم الفعاليات والإلقاء فيها، والمشاركة في المؤتمرات وبرامج التبادل الدولية.',
+    },
+    short: { en: 'Mentoring, public speaking, and international engagement.', ar: 'الإرشاد والإلقاء والمشاركات الدولية.' },
+    pillars: ['innovation', 'speaking', 'international'],
+    sections: {
+      activities: {
+        en: 'Innovation mentoring and facilitation: mentoring teams and facilitating innovation programs, including ideation labs and hackathons.\n\nPublic speaking and hosting: hosting and presenting events, delivering talks and speaking in public.\n\nInternational engagement: international conferences and exchange programs in the United States, Morocco, Switzerland, the United Arab Emirates, Oman and China.',
+        ar: 'الإرشاد والتيسير في الابتكار: إرشاد الفرق وتيسير برامج الابتكار، ومنها مختبرات الأفكار والهاكاثونات.\n\nالإلقاء والتقديم: تقديم الفعاليات، وإلقاء الكلمات، والتحدّث أمام الجمهور.\n\nالمشاركات الدولية: مؤتمرات وبرامج تبادل دولية في الولايات المتحدة والمغرب وسويسرا والإمارات وعُمان والصين.',
+      },
+    },
   },
   {
     slug: 'innovation-mentoring-facilitation',
+    hidden: true, // folded into professional-engagement
     name: { en: 'Innovation Mentoring & Facilitation', ar: 'الإرشاد والتيسير في الابتكار' },
     kind: { en: 'Mentor & facilitator', ar: 'مرشدة وميسّرة' },
     summary: {
@@ -88,6 +112,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'international-representation',
+    hidden: true, // folded into professional-engagement
     name: { en: 'International Representation', ar: 'التمثيل الدولي' },
     kind: { en: 'International engagement', ar: 'مشاركة دولية' },
     summary: {
@@ -109,6 +134,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'public-speaking',
+    hidden: true, // folded into professional-engagement
     name: { en: 'Public Speaking, Hosting & Voice-over', ar: 'الإلقاء والتقديم والتعليق الصوتي' },
     kind: { en: 'Speaking & presenting', ar: 'إلقاء وتقديم' },
     summary: {

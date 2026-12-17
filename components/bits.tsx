@@ -5,7 +5,7 @@ import { num, type Lang } from '@/lib/i18n';
 export function SectionHead({ n, kicker, title, sub, lang, dark }: { n?: number; kicker: string; title: string; sub?: string; lang: Lang; dark?: boolean }) {
   return (
     <div className="max-w-[760px]">
-      <p className={`eyebrow ${dark ? '!text-[#C9D3D4]' : ''}`}>{n ? `${num(n, lang)} — ` : ''}{kicker}</p>
+      <p className={`eyebrow ${dark ? '!text-[#C9D3D4]' : ''}`}>{n ? `${num(n, lang)} · ` : ''}{kicker}</p>
       <h2 className={`display mt-4 text-[36px] md:text-[52px] ${dark ? 'text-ivory' : 'text-navy'}`}>{title}</h2>
       {sub && <p className={`mt-4 text-[17px] leading-[1.7] ${dark ? 'text-[#DCE3E4]' : 'text-body'}`}>{sub}</p>}
     </div>

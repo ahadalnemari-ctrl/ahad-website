@@ -16,7 +16,7 @@ export const num = (n: number, l: Lang) => {
 export const ui = {
   nav: {
     about: { en: 'About Me', ar: 'عنّي' },
-    interests: { en: 'My Interests', ar: 'اهتماماتي' },
+    areas: { en: 'Areas of Work', ar: 'مجالات العمل' },
     work: { en: 'My Projects', ar: 'مشاريعي' },
     blog: { en: 'Blogs', ar: 'المقالات' },
     connect: { en: 'Connect with Me', ar: 'تواصل معي' },

@@ -4,13 +4,10 @@ import type { T } from '@/lib/i18n';
 // Replace each [bracketed] value when ready. Leave contact.formspreeId empty until a Formspree form exists.
 export const profile = {
   name: { en: 'Ahad Alnemari', ar: 'عهد النمري' } as T,
-  headline: {
-    a: { en: 'Connecting knowledge, innovation', ar: 'الربط بين المعرفة والابتكار' } as T,
-    b: { en: 'and human potential.', ar: 'والإمكانات البشرية لصناعة أثر حقيقي.' } as T,
-  },
+  headline: { en: 'From Ideas to Meaningful Impact.', ar: 'من الأفكار إلى أثر حقيقي.' } as T,
   intro: {
-    en: 'I am Ahad Alnemari, a multidisciplinary professional exploring the intersection of healthcare, artificial intelligence, innovation, human behavior and organizational change. I build initiatives, connect ideas and work toward meaningful impact.',
-    ar: 'أنا عهد النمري، مهنية متعددة التخصصات أستكشف نقاط الالتقاء بين الرعاية الصحية والذكاء الاصطناعي والابتكار والسلوك الإنساني والتغيير المؤسسي. أبني المبادرات، وأربط الأفكار، وأعمل نحو أثر حقيقي.',
+    en: 'A management consultant and initiative founder with a medical background, working at the intersection of innovation, organizational change, and strategic communication to translate ideas into meaningful solutions and initiatives.',
+    ar: 'مستشارة إدارية ومؤسسة مبادرات، بخلفية طبية، أعمل عند تقاطع الابتكار والتغيير المؤسسي والاتصال الاستراتيجي، لتحويل الأفكار إلى حلول ومبادرات ذات أثر.',
   } as T,
   verbs: [
     { en: 'Exploring ideas.', ar: 'نستكشف الأفكار.' },

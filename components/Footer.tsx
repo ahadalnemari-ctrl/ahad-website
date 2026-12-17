@@ -12,7 +12,7 @@ export default function Footer({ lang }: { lang: Lang }) {
           <p className="m-0 font-sans text-[16px] font-bold tracking-[0.22em]">AHAD ALNEMARI</p>
           <p className="m-0 mt-1 font-arabic text-[14px] text-[#C9D3D4]">عهد النمري</p>
           <p className="mt-3.5 max-w-[360px] text-[14px] leading-relaxed text-[#C9D3D4]">
-            {lang === 'ar' ? 'الربط بين المعرفة والابتكار والإمكانات البشرية لصناعة أثر حقيقي.' : 'Connecting knowledge, innovation and human potential to create meaningful impact.'}
+            {lang === 'ar' ? 'من الأفكار إلى أثر حقيقي.' : 'From ideas to meaningful impact.'}
           </p>
         </div>
         <ul className="m-0 flex list-none flex-col gap-0.5 p-0 text-[14px]">
