@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLink, PicturePlaceholder, PillarTags } from '@/components/bits';
+import { ArrowLink, PillarTags } from '@/components/bits';
+import { Cover } from '@/components/Cover';
 import { visibleProjects as projects, sectionTitles } from '@/content/projects';
 import { allArticles } from '@/lib/articles';
 import { langs, ui, type Lang } from '@/lib/i18n';
@@ -48,14 +49,11 @@ export default async function Project({ params }: { params: Promise<{ lang: Lang
         </div>
       </header>
 
-      <div className="mt-12">
-        {p.image ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={p.image} alt="" className="aspect-[16/7] w-full object-cover" />
-        ) : (
-          <PicturePlaceholder label={lang === 'ar' ? 'صور المشروع' : 'Project photographs'} className="aspect-[16/7] w-full" />
-        )}
-      </div>
+      {(p.cover || p.visual) && (
+        <div className="mt-12 border border-line">
+          <Cover p={p} lang={lang} sizes="(min-width: 1280px) 1216px, 100vw" />
+        </div>
+      )}
 
       {p.program && (
         <div className="mt-10 bg-navy px-7 py-6 text-ivory">
@@ -82,6 +80,21 @@ export default async function Project({ params }: { params: Promise<{ lang: Lang
             ))}
           </ul>
         )}
+        {p.gallery && p.gallery.length > 0 && (
+          <section className="mt-10 border-t border-line pt-7">
+            <h2 className="eyebrow">{lang === 'ar' ? 'من الصور' : 'Gallery'}</h2>
+            <div className="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2">
+              {p.gallery.map((g) => (
+                <figure key={g.src}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`${g.src}-1600.webp`} srcSet={`${g.src}-800.webp 800w, ${g.src}-1600.webp ${Math.min(1600, g.width)}w`} sizes="(min-width: 640px) 50vw, 100vw"
+                    width={g.width} height={g.height} alt={g.alt[lang]} loading="lazy" decoding="async" className="h-auto w-full" />
+                  {g.caption && <figcaption className="mt-2 text-[14px] text-body">{g.caption[lang]}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
         {related.length > 0 && (
           <section className="mt-10 border-t border-line pt-7">
             <h2 className="eyebrow">{ui.relatedArticles[lang]}</h2>
@@ -92,6 +105,10 @@ export default async function Project({ params }: { params: Promise<{ lang: Lang
             </ul>
           </section>
         )}
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 bg-sage px-6 py-6">
+          <p className="text-[17px] font-semibold text-navy">{lang === 'ar' ? 'مهتم بالتعاون في هذا المجال؟' : 'Interested in collaborating in this area?'}</p>
+          <ArrowLink href={`/${lang}/connect/`} lang={lang}>{lang === 'ar' ? 'تواصل معي' : 'Get in Touch'}</ArrowLink>
+        </div>
       </div>
     </article>
   );

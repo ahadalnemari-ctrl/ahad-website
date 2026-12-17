@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { GroupIcon } from '@/components/AboutArt';
+import { Cover } from '@/components/Cover';
 import { areasOfWork } from '@/content/about';
 import { profile } from '@/content/profile';
 import { visibleProjects } from '@/content/projects';
@@ -119,20 +120,10 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
           <ul className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
             {work.map((p) => (
               <li key={p.slug}>
-                <Link href={`/${lang}/work/${p.slug}/`} className="group flex h-full flex-col bg-ivory text-charcoal no-underline transition-shadow hover:shadow-[0_0_0_1px_#192F38]">
-                  {p.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={p.image} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover" />
-                  ) : p.visual ? (
-                    <span className="flex aspect-[16/9] w-full items-center justify-center border-b border-line bg-white p-10">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={p.visual} alt="" loading="lazy" className="max-h-[120px] w-auto max-w-[70%] object-contain" />
-                    </span>
-                  ) : (
-                    <span aria-hidden="true" className="flex aspect-[16/9] w-full items-end border-b border-line bg-navy p-7">
-                      <span className="display text-[34px] text-ivory md:text-[40px]" style={{ lineHeight: 1.1 }}>{L(p.name)}</span>
-                    </span>
-                  )}
+                <Link href={`/${lang}/work/${p.slug}/`} className="group flex h-full flex-col overflow-hidden bg-ivory text-charcoal no-underline transition-shadow hover:shadow-[0_0_0_1px_#192F38,0_10px_24px_-12px_rgba(25,47,56,0.35)]">
+                  <span className="block border-b border-line">
+                    <Cover p={p} lang={lang} sizes="(min-width: 768px) 50vw, 100vw" />
+                  </span>
                   <span className="flex flex-1 items-start justify-between gap-4 p-6">
                     <span>
                       <span className="block text-[20px] font-bold text-navy group-hover:underline group-hover:underline-offset-[5px]">{L(p.name)}</span>

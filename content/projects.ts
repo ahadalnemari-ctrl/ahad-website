@@ -13,13 +13,19 @@ export type Project = {
   status?: 'ongoing' | 'completed' | 'planned';
   featured?: boolean;
   short?: T; // one-line description for the homepage card
-  visual?: string; // approved project visual (logo) for the homepage card
+  visual?: string; // approved project visual (logo), shown on a warm ivory panel
+  cover?: Photo; // cover photograph (overrides visual)
+  gallery?: Photo[]; // supporting photographs on the project page (never repeat the cover)
   hidden?: boolean; // true = kept here but not shown on the site
   image?: string;
   program?: { name: T; description: T };
   sections?: Partial<Record<'context' | 'challenge' | 'role' | 'approach' | 'activities' | 'outcomes' | 'lessons', T>>;
   links?: { label: T; href: string }[];
 };
+
+// Web copies live in /public/images/work as NAME-800.webp and NAME-1600.webp;
+// the untouched originals are kept in /media/originals.
+export type Photo = { src: string; width: number; height: number; position?: string; alt: T; caption?: T };
 
 export const sectionTitles: Record<string, T> = {
   context: { en: 'Context and purpose', ar: 'السياق والهدف' },
@@ -80,6 +86,10 @@ export const projects: Project[] = [
       ar: 'أعمال استشارية في التغيير والثقافة المؤسسية والابتكار، تشمل إشراك أصحاب المصلحة والتواصل في التغيير وارتباط الموظفين، دون الإفصاح عن أسماء العملاء.',
     },
     short: { en: 'Organizational change, culture, and innovation.', ar: 'التغيير والثقافة المؤسسية والابتكار.' },
+    cover: {
+      src: '/images/work/management-consulting', width: 1536, height: 1024, position: '62% 30%',
+      alt: { en: 'Ahad Alnemari taking notes during a professional meeting', ar: 'عهد النمري تدوّن ملاحظاتها خلال اجتماع عمل' },
+    },
     pillars: ['change', 'innovation', 'initiatives'],
   },
   {
@@ -91,6 +101,10 @@ export const projects: Project[] = [
       ar: 'إرشاد فرق الابتكار وتيسير برامجه، وتقديم الفعاليات والإلقاء فيها، والمشاركة في المؤتمرات وبرامج التبادل الدولية.',
     },
     short: { en: 'Mentoring, public speaking, and international engagement.', ar: 'الإرشاد والإلقاء والمشاركات الدولية.' },
+    cover: {
+      src: '/images/work/professional-engagement', width: 1280, height: 853, position: '22% 40%',
+      alt: { en: 'Ahad Alnemari speaking with a microphone during a panel discussion', ar: 'عهد النمري تتحدث خلال جلسة حوارية' },
+    },
     pillars: ['innovation', 'speaking', 'international'],
     sections: {
       activities: {
@@ -145,4 +159,7 @@ export const projects: Project[] = [
   },
 ];
 
-export const visibleProjects = projects.filter((p) => !p.hidden);
+// Portfolio order on the homepage and the work page.
+const order = ['management-consulting', 'healthpath', 'saudi-youth-opportunities', 'professional-engagement'];
+const rank = (slug: string) => (order.includes(slug) ? order.indexOf(slug) : order.length);
+export const visibleProjects = projects.filter((p) => !p.hidden).sort((a, b) => rank(a.slug) - rank(b.slug));
