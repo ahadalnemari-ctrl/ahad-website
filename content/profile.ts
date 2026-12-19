@@ -57,7 +57,7 @@ export const profile = {
     linkedin: 'https://www.linkedin.com/in/ahadalnemari/', // full URL
     formspreeId: '', // e.g. 'xyzabcd' from formspree.io/f/xyzabcd
   },
-  siteUrl: 'https://ahadalnemari.com', // primary domain (no www)
+  siteUrl: 'https://www.ahadalnemari.com', // primary domain as set in Vercel (www); the root domain redirects to it in Vercel
 };
 
 export const connectAreas: { title: T; style: 'solid' | 'dashed' | 'dotted'; items: { en: string[]; ar: string[] } }[] = [

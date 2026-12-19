@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     metadataBase: new URL(profile.siteUrl),
     title: { default: title, template: `%s | ${title}` },
     description,
-    alternates: { canonical: `/${l}/`, languages: { en: '/en/', ar: '/ar/' } },
+    alternates: { canonical: `/${l}/`, languages: { en: '/en/', ar: '/ar/', 'x-default': '/ar/' } },
     openGraph: {
       title, description, type: 'website', siteName: title, url: `/${l}/`,
       locale: l === 'ar' ? 'ar_SA' : 'en_US', alternateLocale: l === 'ar' ? 'en_US' : 'ar_SA',

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ahadalnemari.com/sitemap.xml
+Sitemap: https://www.ahadalnemari.com/sitemap.xml
