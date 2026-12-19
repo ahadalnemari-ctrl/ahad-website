@@ -167,6 +167,7 @@ export const areasOfWork: { id: 'innovation' | 'people' | 'communication'; title
     title: { en: 'People & Change', ar: 'الإنسان والتغيير' },
     items: [
       { en: 'Change Management', ar: 'إدارة التغيير' },
+      { en: 'Organizational Culture', ar: 'الثقافة المؤسسية' },
       { en: 'Behavioral Science', ar: 'العلوم السلوكية' },
       { en: 'Impact Measurement', ar: 'قياس الأثر' },
     ],
@@ -178,6 +179,7 @@ export const areasOfWork: { id: 'innovation' | 'people' | 'communication'; title
       { en: 'Strategic Communication', ar: 'الاتصال الاستراتيجي' },
       { en: 'Public Speaking', ar: 'التحدث أمام الجمهور' },
       { en: 'International Representation', ar: 'التمثيل الدولي' },
+      { en: 'Cultural Exchange', ar: 'التبادل الثقافي' },
     ],
   },
 ];

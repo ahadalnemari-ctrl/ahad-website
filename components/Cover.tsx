@@ -3,7 +3,7 @@ import type { Lang } from '@/lib/i18n';
 
 /** Project cover: a photograph (WebP, responsive, fixed 16:9 box so nothing shifts)
  *  or the official logo centred on warm ivory. Logos are never filtered. */
-export function Cover({ p, lang, sizes, className = '' }: { p: Project; lang: Lang; sizes: string; className?: string }) {
+export function Cover({ p, lang, sizes, className = '', aspect = 'aspect-[16/9]' }: { p: Project; lang: Lang; sizes: string; className?: string; aspect?: string }) {
   if (p.cover) {
     const c = p.cover;
     return (
@@ -17,16 +17,16 @@ export function Cover({ p, lang, sizes, className = '' }: { p: Project; lang: La
         alt={c.alt[lang]}
         loading="lazy"
         decoding="async"
-        className={`aspect-[16/9] w-full object-cover ${className}`}
+        className={`${aspect} w-full object-cover ${className}`}
         style={{ objectPosition: c.position ?? 'center' }}
       />
     );
   }
   if (p.visual) {
     return (
-      <span className={`flex aspect-[16/9] w-full items-center justify-center bg-ivory p-10 ${className}`}>
+      <span className={`flex ${aspect} w-full items-center justify-center bg-[#F1EFE9] p-6 ${className}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={p.visual} alt={p.name[lang]} loading="lazy" className="max-h-[120px] w-auto max-w-[70%] object-contain" />
+        <img src={p.visual} alt={p.name[lang]} loading="lazy" className="h-full max-h-[110px] w-full max-w-[85%] object-contain" />
       </span>
     );
   }

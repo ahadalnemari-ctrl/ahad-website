@@ -6,8 +6,8 @@ export const profile = {
   name: { en: 'Ahad Alnemari', ar: 'عهد النمري' } as T,
   headline: { en: 'From Ideas to Meaningful Impact.', ar: 'من الأفكار إلى أثر حقيقي.' } as T,
   intro: {
-    en: 'A management consultant and initiative founder with a medical background, working at the intersection of innovation, organizational change, and strategic communication to translate ideas into meaningful solutions and initiatives.',
-    ar: 'مستشارة إدارية ومؤسسة مبادرات، بخلفية طبية، أعمل عند تقاطع الابتكار والتغيير المؤسسي والاتصال الاستراتيجي، لتحويل الأفكار إلى حلول ومبادرات ذات أثر.',
+    en: 'A management consultant and initiative founder with a medical background, working at the intersection of innovation, organizational change, and strategic communication.',
+    ar: 'مستشارة إدارية ومؤسسة مبادرات، بخلفية طبية، أعمل عند تقاطع الابتكار والتغيير المؤسسي والاتصال الاستراتيجي.',
   } as T,
   verbs: [
     { en: 'Exploring ideas.', ar: 'نستكشف الأفكار.' },
@@ -54,7 +54,7 @@ export const profile = {
   ] as { year: string; title: T }[],
   contact: {
     email: '', // e.g. 'hello@ahadalnemari.com'
-    linkedin: '', // full URL
+    linkedin: 'https://www.linkedin.com/in/ahadalnemari', // full URL
     formspreeId: '', // e.g. 'xyzabcd' from formspree.io/f/xyzabcd
   },
   siteUrl: 'https://example.com', // replace with the real domain once connected

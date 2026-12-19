@@ -17,33 +17,7 @@ const copy = {
   workAll: { en: 'View All Work', ar: 'عرض جميع الأعمال' },
   insights: { en: 'Insights & Articles', ar: 'رؤى ومقالات' },
   insightsAll: { en: 'View All Articles', ar: 'عرض جميع المقالات' },
-  collabTitle: { en: 'Let’s Work Together.', ar: 'لنعمل معاً.' },
-  collabIntro: {
-    en: 'I welcome professional opportunities and partnerships that contribute to developing ideas, systems, and meaningful initiatives.',
-    ar: 'أرحب بفرص التعاون المهني والشراكات التي تسهم في تطوير الأفكار والمنظومات والمبادرات.',
-  },
-  collabCta: { en: 'Get in Touch', ar: 'تواصل معي' },
 };
-
-const collab = [
-  { en: 'Professional & Consulting Opportunities', ar: 'الفرص المهنية والاستشارية' },
-  { en: 'Partnerships & Initiative Development', ar: 'الشراكات وتطوير المبادرات' },
-  { en: 'Workshops & Innovation Facilitation', ar: 'ورش العمل وتيسير الابتكار' },
-  { en: 'Public Speaking & Professional Engagement', ar: 'الإلقاء والمشاركات المهنية' },
-  { en: 'Mentoring & Empowerment', ar: 'الإرشاد والتمكين' },
-  { en: 'Knowledge & Research Collaboration', ar: 'التعاون المعرفي والبحثي' },
-];
-
-// Subtle 24px line icons for the collaboration grid (same order as `collab`).
-const S = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
-const collabIcons = [
-  <><rect x="4" y="8" width="16" height="12" {...S} /><path d="M9 8V5h6v3M4 13h16" {...S} /></>,
-  <><circle cx="8" cy="12" r="4" {...S} /><circle cx="16" cy="12" r="4" {...S} /></>,
-  <><rect x="3" y="4" width="18" height="12" {...S} /><path d="M8 20h8M12 16v4M8 10l3 2 5-4" {...S} /></>,
-  <><rect x="9" y="3" width="6" height="11" rx="3" {...S} /><path d="M6 11a6 6 0 0 0 12 0M12 17v4" {...S} /></>,
-  <><path d="M4 20l6-6M10 14V8h6" {...S} /><path d="M10 8l10-4-4 10" {...S} /></>,
-  <><path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z" {...S} /></>,
-];
 
 function ArrowText({ children, lang }: { children: React.ReactNode; lang: Lang }) {
   return <>{children} <span aria-hidden="true">{arrow(lang)}</span></>;
@@ -54,16 +28,15 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
   const L = (o: { en: string; ar: string }) => o[lang];
   const work = visibleProjects.slice(0, 4);
   const latest = articles(lang).slice(0, 3);
-  const { email, linkedin } = profile.contact;
 
   return (
     <>
       {/* HERO */}
-      <section className="mx-auto max-w-[1280px] px-6 pb-16 pt-12 md:px-8 md:pb-20 md:pt-16">
+      <section className="mx-auto max-w-[1200px] px-6 pb-12 pt-10 md:px-8 md:pb-14 md:pt-12">
         <div className="flex flex-wrap-reverse items-center gap-10 md:gap-14">
           <div className="min-w-0 flex-[999_1_520px]">
-            <p className="text-[20px] font-bold text-navy md:text-[22px]">{L(profile.name)}</p>
-            <h1 className="display mt-4 text-[40px] text-navy md:text-[56px]" style={lang === 'ar' ? { fontSize: 'clamp(32px, 3.6vw, 48px)' } : undefined}>
+            <p className="text-[22px] font-bold text-navy md:text-[26px]">{L(profile.name)}</p>
+            <h1 className="display mt-3 text-[34px] text-navy md:text-[46px]" style={{ lineHeight: 1.15 }}>
               {L(profile.headline)}
             </h1>
             <p className="mt-5 max-w-[620px] text-[17px] leading-[1.75] text-body md:text-[18px]">{L(profile.intro)}</p>
@@ -80,7 +53,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
             </div>
           </div>
           {profile.portrait && (
-            <div className="w-full max-w-[220px] flex-[1_1_220px] md:max-w-[360px]">
+            <div className="w-full max-w-[200px] flex-[1_1_200px] md:max-w-[300px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={profile.portrait} alt={L(profile.name)} width={1254} height={1254} fetchPriority="high" className="h-auto w-full" />
             </div>
@@ -89,10 +62,10 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
       </section>
 
       {/* AREAS OF WORK */}
-      <section id="areas" className="border-t border-line px-6 py-16 md:px-8 md:py-20">
-        <div className="mx-auto max-w-[1280px]">
+      <section id="areas" className="border-t border-line px-6 py-12 md:px-8 md:py-14">
+        <div className="mx-auto max-w-[1200px]">
           <h2 className="display text-[30px] text-navy md:text-[40px]">{L(copy.areas)}</h2>
-          <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-10 md:grid-cols-3">
             {areasOfWork.map((g) => (
               <div key={g.id} className="border-t-2 border-navy pt-6">
                 <GroupIcon id={g.id} className="h-10 w-10 text-navy" />
@@ -109,27 +82,25 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
       </section>
 
       {/* SELECTED WORK */}
-      <section id="work" className="bg-sage px-6 py-16 md:px-8 md:py-20">
-        <div className="mx-auto max-w-[1280px]">
+      <section id="work" className="border-t border-line px-6 py-12 md:px-8 md:py-14">
+        <div className="mx-auto max-w-[1200px]">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="display text-[30px] text-navy md:text-[40px]">{L(copy.work)}</h2>
             <Link href={`/${lang}/work/`} className="inline-flex min-h-11 items-center gap-2 font-semibold text-navy underline-offset-[6px] hover:underline">
               <ArrowText lang={lang}>{L(copy.workAll)}</ArrowText>
             </Link>
           </div>
-          <ul className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+          <ul className="mt-8 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 xl:grid-cols-4">
             {work.map((p) => (
               <li key={p.slug}>
-                <Link href={`/${lang}/work/${p.slug}/`} className="group flex h-full flex-col overflow-hidden bg-ivory text-charcoal no-underline transition-shadow hover:shadow-[0_0_0_1px_#192F38,0_10px_24px_-12px_rgba(25,47,56,0.35)]">
-                  <span className="block border-b border-line">
-                    <Cover p={p} lang={lang} sizes="(min-width: 768px) 50vw, 100vw" />
-                  </span>
-                  <span className="flex flex-1 items-start justify-between gap-4 p-6">
+                <Link href={`/${lang}/work/${p.slug}/`} className="group block text-charcoal no-underline">
+                  <Cover p={p} lang={lang} aspect="aspect-[4/3]" sizes="(min-width: 1280px) 270px, (min-width: 640px) 50vw, 100vw" />
+                  <span className="mt-4 flex items-start justify-between gap-3">
                     <span>
-                      <span className="block text-[20px] font-bold text-navy group-hover:underline group-hover:underline-offset-[5px]">{L(p.name)}</span>
-                      <span className="mt-1.5 block text-[15px] leading-[1.6] text-body">{L(p.short ?? p.summary)}</span>
+                      <span className="block text-[18px] font-bold text-navy group-hover:underline group-hover:underline-offset-[5px]">{L(p.name)}</span>
+                      <span className="mt-1 block text-[14px] leading-[1.6] text-body">{L(p.short ?? p.summary)}</span>
                     </span>
-                    <span aria-hidden="true" className="mt-1 text-[18px] text-navy transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1">{arrow(lang)}</span>
+                    <span aria-hidden="true" className="mt-1 text-[16px] text-slate-deep transition-transform group-hover:translate-x-1 group-hover:text-navy rtl:group-hover:-translate-x-1">{arrow(lang)}</span>
                   </span>
                 </Link>
               </li>
@@ -140,8 +111,8 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
 
       {/* INSIGHTS & ARTICLES: shown only when at least one article is published */}
       {latest.length > 0 && (
-        <section className="px-6 py-16 md:px-8 md:py-20">
-          <div className="mx-auto max-w-[1280px]">
+        <section className="border-t border-line px-6 py-12 md:px-8 md:py-14">
+          <div className="mx-auto max-w-[1200px]">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <h2 className="display text-[30px] text-navy md:text-[40px]">{L(copy.insights)}</h2>
               <Link href={`/${lang}/blog/`} className="inline-flex min-h-11 items-center gap-2 font-semibold text-navy underline-offset-[6px] hover:underline">
@@ -163,32 +134,6 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
         </section>
       )}
 
-      {/* OPPORTUNITIES FOR COLLABORATION */}
-      <section className="on-dark bg-navy px-6 py-16 text-ivory md:px-8 md:py-20">
-        <div className="mx-auto max-w-[1280px]">
-          <div className="flex flex-wrap items-end justify-between gap-8">
-            <div className="max-w-[680px]">
-              <h2 className="display text-[34px] text-ivory md:text-[48px]">{L(copy.collabTitle)}</h2>
-              <p className="mt-4 text-[17px] leading-[1.7] text-[#DCE3E4]">{L(copy.collabIntro)}</p>
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <Link href={`/${lang}/connect/`} className="inline-flex min-h-[52px] items-center gap-2.5 bg-ivory px-6 text-[15px] font-bold text-navy no-underline hover:bg-sage">
-                <ArrowText lang={lang}>{L(copy.collabCta)}</ArrowText>
-              </Link>
-              {linkedin && <a href={linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center px-2 text-[14px] font-semibold text-ivory">LinkedIn</a>}
-              {email && <a href={`mailto:${email}`} className="inline-flex min-h-11 items-center px-2 text-[14px] font-semibold text-ivory">{email}</a>}
-            </div>
-          </div>
-          <ul className="mt-10 grid grid-cols-1 border-t border-[#3E5560] sm:grid-cols-2 lg:grid-cols-3">
-            {collab.map((c, i) => (
-              <li key={c.en} className="flex items-center gap-4 border-b border-[#3E5560] py-5 sm:pe-6">
-                <svg viewBox="0 0 24 24" aria-hidden="true" className="h-6 w-6 flex-none text-[#9AB0B4]">{collabIcons[i]}</svg>
-                <span className="text-[16px] font-medium">{L(c)}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
     </>
   );
 }

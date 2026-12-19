@@ -9,7 +9,7 @@ const t = {
   org: { en: 'Organization', ar: 'الجهة' },
   email: { en: 'Email address', ar: 'البريد الإلكتروني' },
   type: { en: 'Type of collaboration', ar: 'نوع التعاون' },
-  pillar: { en: 'Related interest', ar: 'الاهتمام المرتبط' },
+  pillar: { en: 'Related area', ar: 'المجال المرتبط' },
   desc: { en: 'Project description', ar: 'وصف المشروع' },
   time: { en: 'Timeline (optional)', ar: 'الإطار الزمني (اختياري)' },
   send: { en: 'Send inquiry', ar: 'أرسل الطلب' },

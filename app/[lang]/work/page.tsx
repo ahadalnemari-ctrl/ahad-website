@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { PillarTags, SectionHead } from '@/components/bits';
+import { SectionHead } from '@/components/bits';
 import { visibleProjects as projects } from '@/content/projects';
 import { ui, type Lang } from '@/lib/i18n';
 
 const copy = {
-  title: { en: 'Projects', ar: 'مشاريع' },
+  title: { en: 'My Work', ar: 'أعمالي' },
   sub: {
-    en: 'Initiatives I have founded, alongside innovation mentoring and facilitation, international representation, and speaking, hosting and voice-over.',
-    ar: 'مبادرات أسّستها، إلى جانب الإرشاد والتيسير في الابتكار، والتمثيل الدولي، والإلقاء والتقديم والتعليق الصوتي.',
+    en: 'Consulting work, initiatives I have founded, and professional engagement.',
+    ar: 'أعمال استشارية، ومبادرات أسّستها، ومشاركات مهنية.',
   },
 };
 
@@ -21,7 +21,7 @@ export default async function Work({ params }: { params: Promise<{ lang: Lang }>
   const { lang } = await params;
   return (
     <section className="mx-auto max-w-[1280px] px-6 pb-24 pt-16 md:px-8">
-      <SectionHead kicker={ui.nav.work[lang]} title={copy.title[lang]} sub={copy.sub[lang]} lang={lang} />
+      <SectionHead title={copy.title[lang]} sub={copy.sub[lang]} lang={lang} />
       <div className="mt-10 border-t border-navy">
         {projects.map((p) => (
           <Link key={p.slug} href={`/${lang}/work/${p.slug}/`} className="group flex flex-wrap items-start gap-x-8 gap-y-3 border-b border-line py-8 text-charcoal no-underline">
@@ -30,7 +30,6 @@ export default async function Work({ params }: { params: Promise<{ lang: Lang }>
               <span className="display text-[34px] text-navy group-hover:underline group-hover:underline-offset-[5px]">{p.name[lang]}</span>
               <span className="text-[16px] leading-[1.65] text-body">{p.summary[lang]}</span>
             </span>
-            <span className="min-w-0 flex-[1_1_260px]"><PillarTags ids={p.pillars} lang={lang} /></span>
           </Link>
         ))}
       </div>
