@@ -14,8 +14,7 @@ export type Project = {
   featured?: boolean;
   short?: T; // one-line description for the homepage card
   visual?: string; // approved project visual (logo), shown on a warm ivory panel
-  cover?: Photo; // cover photograph (overrides visual)
-  gallery?: Photo[]; // supporting photographs on the project page (never repeat the cover)
+  gallery?: Photo[]; // authentic photographs, shown only on the project page
   hidden?: boolean; // true = kept here but not shown on the site
   image?: string;
   program?: { name: T; description: T };
@@ -86,10 +85,11 @@ export const projects: Project[] = [
       ar: 'أعمال استشارية في التغيير والثقافة المؤسسية والابتكار، تشمل إشراك أصحاب المصلحة والتواصل في التغيير وارتباط الموظفين، دون الإفصاح عن أسماء العملاء.',
     },
     short: { en: 'Organizational change, culture, and innovation.', ar: 'التغيير والثقافة المؤسسية والابتكار.' },
-    cover: {
-      src: '/images/work/management-consulting', width: 1536, height: 1024, position: '62% 30%',
+    gallery: [{
+      src: '/images/work/management-consulting', width: 1536, height: 1024,
       alt: { en: 'Ahad Alnemari taking notes during a professional meeting', ar: 'عهد النمري تدوّن ملاحظاتها خلال اجتماع عمل' },
-    },
+      caption: { en: 'During a professional meeting.', ar: 'خلال اجتماع عمل.' },
+    }],
     pillars: ['change', 'innovation', 'initiatives'],
   },
   {
@@ -101,10 +101,11 @@ export const projects: Project[] = [
       ar: 'إرشاد فرق الابتكار وتيسير برامجه، وتقديم الفعاليات والإلقاء فيها، والمشاركة في المؤتمرات وبرامج التبادل الدولية.',
     },
     short: { en: 'Mentoring, public speaking, and international engagement.', ar: 'الإرشاد والإلقاء والمشاركات الدولية.' },
-    cover: {
-      src: '/images/work/professional-engagement', width: 1280, height: 853, position: '22% 40%',
+    gallery: [{
+      src: '/images/work/professional-engagement', width: 1280, height: 853,
       alt: { en: 'Ahad Alnemari speaking with a microphone during a panel discussion', ar: 'عهد النمري تتحدث خلال جلسة حوارية' },
-    },
+      caption: { en: 'Speaking in a panel discussion.', ar: 'متحدثةً في جلسة حوارية.' },
+    }],
     pillars: ['innovation', 'speaking', 'international'],
     sections: {
       activities: {
