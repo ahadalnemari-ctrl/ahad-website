@@ -81,8 +81,8 @@ export const projects: Project[] = [
     name: { en: 'Management Consulting', ar: 'الاستشارات الإدارية' },
     kind: { en: 'Professional experience', ar: 'خبرة مهنية' },
     summary: {
-      en: 'Consulting work on organizational change, culture and innovation, including stakeholder engagement, change communication and employee engagement. Client names are not disclosed.',
-      ar: 'أعمال استشارية في التغيير والثقافة المؤسسية والابتكار، تشمل إشراك أصحاب المصلحة والتواصل في التغيير وارتباط الموظفين، دون الإفصاح عن أسماء العملاء.',
+      en: 'My management consulting experience spans change management, organizational culture, innovation, communication, and operational excellence.',
+      ar: 'عملت في الاستشارات الإدارية على مشاريع تتقاطع فيها إدارة التغيير والثقافة المؤسسية والابتكار والاتصال والتميز التشغيلي.',
     },
     short: { en: 'Organizational change, culture, and innovation.', ar: 'التغيير والثقافة المؤسسية والابتكار.' },
     gallery: [{

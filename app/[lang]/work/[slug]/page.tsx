@@ -8,7 +8,8 @@ import { langs, ui, type Lang } from '@/lib/i18n';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return langs.flatMap((lang) => projects.map((p) => ({ lang, slug: p.slug })));
+  // Management Consulting has its own pages under work/management-consulting/.
+  return langs.flatMap((lang) => projects.filter((p) => p.slug !== 'management-consulting').map((p) => ({ lang, slug: p.slug })));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: Lang; slug: string }> }): Promise<Metadata> {
