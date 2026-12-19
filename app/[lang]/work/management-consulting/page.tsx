@@ -54,7 +54,6 @@ export default async function ManagementConsulting({ params }: { params: Promise
             <li key={c.slug}><ProjectCard c={c} lang={lang} /></li>
           ))}
         </ul>
-        <p className="mt-10 text-[13px] text-slate-deep">{t.confidential[lang]}</p>
       </section>
 
       <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-navy pt-6">

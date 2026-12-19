@@ -60,10 +60,6 @@ export const consultingLabels = {
   others: { en: 'Explore Other Projects', ar: 'مشاريع أخرى' },
   back: { en: 'Back to Management Consulting', ar: 'العودة إلى الاستشارات الإدارية' },
   author: { en: 'Ahad Alnemari', ar: 'عهد النمري' },
-  confidential: {
-    en: 'Client names and identifying details are withheld to respect confidentiality.',
-    ar: 'لا تُذكر أسماء العملاء أو أي تفاصيل تكشف هويتهم، احتراماً للسرية المهنية.',
-  },
 };
 
 export const caseStudies: CaseStudy[] = [
