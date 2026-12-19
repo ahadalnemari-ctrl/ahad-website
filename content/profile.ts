@@ -4,7 +4,7 @@ import type { T } from '@/lib/i18n';
 // Replace each [bracketed] value when ready. Leave contact.formspreeId empty until a Formspree form exists.
 export const profile = {
   name: { en: 'Ahad Alnemari', ar: 'عهد النمري' } as T,
-  headline: { en: 'From Ideas to Meaningful Impact.', ar: 'من الأفكار إلى أثر حقيقي.' } as T,
+  headline: { en: 'From Ideas to Meaningful Impact', ar: 'من الأفكار إلى أثر حقيقي' } as T,
   intro: {
     en: 'A management consultant and initiative founder with a medical background, working at the intersection of innovation, organizational change, and strategic communication.',
     ar: 'مستشارة إدارية ومؤسسة مبادرات، بخلفية طبية، أعمل عند تقاطع الابتكار والتغيير المؤسسي والاتصال الاستراتيجي.',
@@ -54,10 +54,10 @@ export const profile = {
   ] as { year: string; title: T }[],
   contact: {
     email: '', // e.g. 'hello@ahadalnemari.com'
-    linkedin: 'https://www.linkedin.com/in/ahadalnemari', // full URL
+    linkedin: 'https://www.linkedin.com/in/ahadalnemari/', // full URL
     formspreeId: '', // e.g. 'xyzabcd' from formspree.io/f/xyzabcd
   },
-  siteUrl: 'https://example.com', // replace with the real domain once connected
+  siteUrl: 'https://ahadalnemari.com', // primary domain (no www)
 };
 
 export const connectAreas: { title: T; style: 'solid' | 'dashed' | 'dotted'; items: { en: string[]; ar: string[] } }[] = [

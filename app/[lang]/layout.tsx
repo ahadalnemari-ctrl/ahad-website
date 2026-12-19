@@ -21,8 +21,12 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     title: { default: title, template: `%s | ${title}` },
     description,
     alternates: { canonical: `/${l}/`, languages: { en: '/en/', ar: '/ar/' } },
-    openGraph: { title, description, locale: l === 'ar' ? 'ar_SA' : 'en_US', type: 'website', siteName: title },
-    twitter: { card: 'summary_large_image', title, description },
+    openGraph: {
+      title, description, type: 'website', siteName: title, url: `/${l}/`,
+      locale: l === 'ar' ? 'ar_SA' : 'en_US', alternateLocale: l === 'ar' ? 'en_US' : 'ar_SA',
+      images: [{ url: profile.portrait, width: 1254, height: 1254, alt: title }],
+    },
+    twitter: { card: 'summary', title, description, images: [profile.portrait] },
   };
 }
 
@@ -35,6 +39,7 @@ export default async function LangLayout({ children, params }: { children: React
     name: profile.name[lang],
     alternateName: profile.name[lang === 'ar' ? 'en' : 'ar'],
     url: `${profile.siteUrl}/${lang}/`,
+    image: `${profile.siteUrl}${profile.portrait}`,
     sameAs: [profile.contact.linkedin].filter(Boolean),
   };
   return (

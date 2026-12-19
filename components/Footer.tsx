@@ -5,8 +5,8 @@ import { footerNavItems } from '@/lib/nav';
 import { emailLabel, LinkedInIcon, linkedInLabel, MailIcon } from '@/components/SocialIcons';
 
 const t = {
-  title: { en: 'Let’s Connect.', ar: 'لنتواصل.' },
-  text: { en: 'For professional opportunities, partnerships, and collaboration.', ar: 'للفرص المهنية والشراكات والتعاون.' },
+  title: { en: 'Let’s Work Together', ar: 'لنعمل معًا' },
+  text: { en: 'I welcome professional opportunities, partnerships, and collaborative projects.', ar: 'أرحب بالفرص المهنية والشراكات والمشاريع المشتركة.' },
   cta: { en: 'Get in Touch', ar: 'تواصل معي' },
   footerNav: { en: 'Footer', ar: 'روابط التذييل' },
 };

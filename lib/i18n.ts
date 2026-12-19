@@ -52,7 +52,7 @@ export const ui = {
     en: 'This case study is being written. More detail, outcomes and photographs will be added.',
     ar: 'دراسة الحالة قيد الكتابة، وستُضاف تفاصيل ونتائج وصور أكثر.',
   },
-  notFoundTitle: { en: 'This page does not exist (yet).', ar: 'هذه الصفحة غير موجودة (بعد).' },
+  notFoundTitle: { en: 'This page does not exist (yet)', ar: 'هذه الصفحة غير موجودة (بعد)' },
   notFoundBody: { en: 'It may have moved, or it may still be in the making.', ar: 'ربما نُقلت، أو ما زالت قيد الإعداد.' },
   home: { en: 'Back to home', ar: 'العودة للرئيسية' },
   privacy: { en: 'Privacy', ar: 'الخصوصية' },

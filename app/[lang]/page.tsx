@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { GroupIcon } from '@/components/AboutArt';
-import { BriefcaseBusiness, HeartPulse, Mic, Users, type LucideIcon } from 'lucide-react';
+import { ChartNoAxesCombined, HeartPulse, MicVocal, Network, type LucideIcon } from 'lucide-react';
 import { areasOfWork } from '@/content/about';
 import { profile } from '@/content/profile';
 import { visibleProjects } from '@/content/projects';
@@ -21,10 +21,10 @@ const copy = {
 
 // One outline icon per portfolio item (Lucide, same size and stroke for all).
 const workIcons: Record<string, LucideIcon> = {
-  'management-consulting': BriefcaseBusiness,
+  'management-consulting': ChartNoAxesCombined,
   healthpath: HeartPulse,
-  'saudi-youth-opportunities': Users,
-  'professional-engagement': Mic,
+  'saudi-youth-opportunities': Network,
+  'professional-engagement': MicVocal,
 };
 
 function ArrowText({ children, lang }: { children: React.ReactNode; lang: Lang }) {
@@ -98,22 +98,17 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
               <ArrowText lang={lang}>{L(copy.workAll)}</ArrowText>
             </Link>
           </div>
-          <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-7 sm:gap-x-6 xl:grid-cols-4">
+          <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 xl:grid-cols-4">
             {work.map((p) => {
               const Icon = workIcons[p.slug];
               return (
                 <li key={p.slug}>
-                  <Link href={`/${lang}/work/${p.slug}/`} className="group block text-charcoal no-underline">
-                    <span className="flex h-[110px] items-center justify-center bg-sage transition-colors group-hover:bg-[#DCE0DA]">
-                      {Icon && <Icon aria-hidden="true" size={36} strokeWidth={1.5} color="#192F38" />}
+                  <Link href={`/${lang}/work/${p.slug}/`} className="group flex flex-col items-center px-2 text-center text-charcoal no-underline">
+                    <span className="flex h-[68px] w-[68px] items-center justify-center rounded-full bg-sage transition-[background-color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:bg-[#DCE0DA]">
+                      {Icon && <Icon aria-hidden="true" size={30} strokeWidth={1.5} color="#192F38" />}
                     </span>
-                    <span className="mt-4 flex items-start justify-between gap-3">
-                      <span className="min-w-0">
-                        <span className="block text-[16px] font-bold text-navy group-hover:underline group-hover:underline-offset-[5px] sm:text-[18px]">{L(p.name)}</span>
-                        <span className="mt-1 block text-[13px] leading-[1.6] text-body sm:text-[14px]">{L(p.short ?? p.summary)}</span>
-                      </span>
-                      <span aria-hidden="true" className="mt-1 hidden text-[16px] text-slate-deep transition-transform group-hover:translate-x-1 group-hover:text-navy sm:inline rtl:group-hover:-translate-x-1">{arrow(lang)}</span>
-                    </span>
+                    <span className="mt-4 block text-[16px] font-bold text-navy group-hover:underline group-hover:underline-offset-[5px] sm:text-[18px]">{L(p.name)}</span>
+                    <span className="mt-1 block max-w-[260px] text-[13px] leading-[1.6] text-body sm:text-[14px]">{L(p.short ?? p.summary)}</span>
                   </Link>
                 </li>
               );

@@ -5,7 +5,7 @@ import { connectAreas, profile } from '@/content/profile';
 import { ui, type Lang } from '@/lib/i18n';
 
 const copy = {
-  title: { en: 'Let’s connect ideas and create meaningful impact.', ar: 'لنربط الأفكار ونصنع أثراً حقيقياً.' },
+  title: { en: 'Let’s connect ideas and create meaningful impact', ar: 'لنربط الأفكار ونصنع أثراً حقيقياً' },
   sub: {
     en: 'I am interested in meaningful collaborations that bring together knowledge, innovation, human-centered thinking and practical execution.',
     ar: 'يهمّني التعاون الذي يجمع المعرفة والابتكار والتفكير المتمحور حول الإنسان والتنفيذ العملي.',

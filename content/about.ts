@@ -4,7 +4,7 @@ import type { T } from '@/lib/i18n';
 // Logos: put the official file in /public/logos and set `logo: '/logos/name.svg'`.
 // Until then a text placeholder is shown.
 
-export const aboutHero: T = { en: 'Beyond the idea. Beyond implementation.', ar: 'ما وراء الفكرة، وما بعد التنفيذ.' };
+export const aboutHero: T = { en: 'Beyond the idea. Beyond implementation', ar: 'ما وراء الفكرة، وما بعد التنفيذ' };
 
 export const aboutIntro: T[] = [
   {
